@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Self Discovery - 質問に答えて自分の強みを発見しましょう。自己理解を深め、前向きな一歩を踏み出すための診断アプリです。">
+  <meta name="keywords" content="自己分析, 強み診断, 自己理解, 性格診断, セルフディスカバリー">
+  <meta name="author" content="Self Discovery">
+
+  <!-- OGP -->
+  <meta property="og:title" content="Self Discovery - あなたの強みを発見しよう">
+  <meta property="og:description" content="12の質問に答えて、あなただけの強みを発見。自分を知ることで、前向きな一歩を踏み出そう。">
+  <meta property="og:type" content="website">
+
+  <title>Self Discovery - あなたの強みを発見しよう</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ===================================
+       スタート画面
+       =================================== -->
+  <section id="start-screen" class="start-screen active">
+    <div class="container">
+      <div class="logo"><img src="images/１.jpg" alt="Self Discovery" class="logo-image"></div>
+      <h1 class="title">Self Discovery</h1>
+      <p class="subtitle">あなたの強みを発見しよう</p>
+
+      <p class="description">
+        12の質問に答えるだけで、あなたの持つ「強み」がわかります。<br>
+        自分を知ることは、前に進む第一歩。<br>
+        約3分で完了します。
+      </p>
+
+      <button id="start-btn" class="btn btn-primary">
+        診断をはじめる
+        <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================
+       質問画面
+       =================================== -->
+  <section id="quiz-screen" class="quiz-screen">
+    <div class="container">
+      <!-- プログレスバー -->
+      <div class="progress-container">
+        <div class="progress-info">
+          <span>進捗</span>
+          <span id="progress-text">1 / 12</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 質問コンテナ -->
+      <div id="question-container">
+        <!-- 質問はJavaScriptで動的に生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       ローディング画面
+       =================================== -->
+  <section id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">あなたの強みを分析中...</p>
+  </section>
+
+  <!-- ===================================
+       結果画面
+       =================================== -->
+  <section id="result-screen" class="result-screen">
+    <div class="container">
+      <!-- 結果ヘッダー -->
+      <header class="result-header">
+        <p class="result-label">あなたの強みタイプは...</p>
+        <img id="result-image" class="result-image" src="images/２.jpg" alt="結果画像">
+        <h2 id="result-type-name" class="result-type">共感者</h2>
+        <p id="result-type-title" class="result-title">心で繋がる共感者</p>
+      </header>
+
+      <!-- 説明カード -->
+      <div class="result-card">
+        <h3>📖 あなたについて</h3>
+        <p id="result-description" class="result-description">
+          <!-- 動的に挿入 -->
+        </p>
+      </div>
+
+      <!-- 強みリスト -->
+      <div class="result-card">
+        <h3>✨ あなたの強み</h3>
+        <ul id="strengths-list" class="strengths-list">
+          <!-- 動的に挿入 -->
+        </ul>
+      </div>
+
+      <!-- 弱みリスト -->
+      <div class="result-card weakness-card">
+        <h3>🌑 あなたの弱み</h3>
+        <ul id="weaknesses-list" class="weaknesses-list">
+          <!-- 動的に挿入 -->
+        </ul>
+      </div>
+
+      <!-- アドバイス -->
+      <div class="result-card">
+        <h3>💌 あなたへのメッセージ</h3>
+        <p id="advice-text" class="advice-text">
+          <!-- 動的に挿入 -->
+        </p>
+      </div>
+
+      <!-- 生き方へのアドバイス -->
+      <div class="result-card life-advice-card">
+        <h3>🌈 自分の生き方に迷っているあなたへ</h3>
+        <ul id="life-advice-list" class="life-advice-list">
+          <!-- 動的に挿入 -->
+        </ul>
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="result-actions">
+        <button id="retry-btn" class="btn btn-secondary">
+          もう一度診断する
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       フッター
+       =================================== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-copyright">© 2026 Self Discovery</p>
+      <div class="footer-links">
+        <button id="terms-btn" class="footer-link">利用規約</button>
+        <span class="footer-divider">|</span>
+        <button id="privacy-btn" class="footer-link">プライバシーポリシー</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================
+       モーダル: 利用規約
+       =================================== -->
+  <div id="terms-modal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <h2 class="modal-title">利用規約</h2>
+      <div class="modal-body">
+        <h3>1. 本サービスについて</h3>
+        <p>本サービス「Self Discovery」は、エンターテインメント目的で提供される無料の診断コンテンツです。</p>
+
+        <h3>2. 免責事項</h3>
+        <ul>
+          <li>本サービスの診断結果は、心理学・科学的根拠に基づくものではありません。</li>
+          <li>診断結果の利用により生じた損害について、運営者は責任を負いません。</li>
+          <li>サービスは予告なく変更・終了する場合があります。</li>
+        </ul>
+
+        <h3>3. 禁止事項</h3>
+        <p>本サービスの内容を無断で転載・商用利用することを禁止します。</p>
+
+        <h3>4. お問い合わせ</h3>
+        <p>ご質問がある場合は、運営者までご連絡ください。</p>
+
+        <p class="modal-date">最終更新日：2026年2月3日</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================
+       モーダル: プライバシーポリシー
+       =================================== -->
+  <div id="privacy-modal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <h2 class="modal-title">プライバシーポリシー</h2>
+      <div class="modal-body">
+        <h3>1. 収集する情報</h3>
+        <p>本サービスでは、お名前・メールアドレス等の個人情報を収集・保存することはありません。</p>
+
+        <h3>2. アクセス解析について</h3>
+        <p>本サービスでは、サービス改善のためにアクセス解析ツールを使用する場合があります。この場合、Cookieを使用して匿名のアクセス情報を取得しますが、個人を特定する情報は含まれません。</p>
+        <p>※現時点ではアクセス解析ツールは使用していません。</p>
+
+        <h3>3. 診断結果の取り扱い</h3>
+        <p>診断結果はブラウザ上で表示されるのみで、サーバーへの送信・保存は行っておりません。</p>
+
+        <h3>4. お問い合わせ</h3>
+        <p>本ポリシーに関するお問い合わせは運営者までお願いいたします。</p>
+
+        <p class="modal-date">最終更新日：2026年2月3日</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- スクリプト -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
