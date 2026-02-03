@@ -100,13 +100,17 @@ body::before {
 
 .start-screen {
   min-height: 100vh;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 2rem;
   animation: fadeInUp 1s ease;
+}
+
+.start-screen.active {
+  display: flex;
 }
 
 .logo {
